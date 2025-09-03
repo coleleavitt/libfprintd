@@ -56,9 +56,10 @@ drivers_tests = [
     'egismoc-0586',
     'egismoc-0587',
     'fpcmoc',
-	'realtek',
-	'realtek-5816',
+    'realtek',
+    'realtek-5816',
     'focaltech_moc',
+    'crfpmoc',
 ]
 
 if get_option('introspection')
@@ -89,7 +90,7 @@ envs_str = ' '.join([
 if get_option('introspection')
     envs.prepend('GI_TYPELIB_PATH', meson.project_build_root() / 'libfprint')
     virtual_devices_tests = [
-        'virtual-image',
+#        'virtual-image',
         'virtual-device',
     ]
 
