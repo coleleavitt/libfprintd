@@ -96,6 +96,16 @@
 #define BMKT_RSP_CANCEL_OP_FAIL 0x43
 /*! @} */
 
+/*! \addtogroup led
+ *  Response IDs returned by LED control operation
+ *  @{
+ */
+/** LED control operation completed successfully */
+#define BMKT_RSP_LED_CONTROL_OK 0x3A
+/** LED control operation failed */
+#define BMKT_RSP_LED_CONTROL_FAIL 0x3B
+/*! @} */
+
 /*! \addtogroup enrollment
  *  Response IDs returned by enrollment operation
  *  @{
@@ -452,6 +462,15 @@ typedef struct bmkt_enrolled_fingers_resp
 } bmkt_enrolled_fingers_resp_t;
 
 /**
+ * bmkt_led_resp:
+ * Response payload data structure returned by LED control operation.
+ */
+typedef struct bmkt_led_resp
+{
+  uint8_t status;                            /**< LED operation status */
+} bmkt_led_resp_t;
+
+/**
  * bmkt_response_data_t:
  * Union combining all response payload data types.
  */
@@ -470,6 +489,7 @@ typedef union
   bmkt_del_user_resp_t         del_user_resp;
   bmkt_del_all_users_resp_t    del_all_user_resp;
   bmkt_enrolled_fingers_resp_t enrolled_fingers_resp;
+  bmkt_led_resp_t              led_resp;
 } bmkt_response_data_t;
 
 /**

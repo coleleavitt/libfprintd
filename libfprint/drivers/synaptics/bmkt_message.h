@@ -61,6 +61,9 @@
 #define BMKT_CMD_VERIFY_FINGERS_IN_ORDER 0xF2
 #define BMKT_CMD_GET_FINAL_RESULT 0xE4
 
+// LED Control Commands (based on Validity90 research)
+#define BMKT_CMD_LED_CONTROL 0x39
+
 #define BMKT_EVT_FINGER_REPORT 0x91
 
 #define BMKT_EVT_FINGER_STATE_NOT_ON_SENSOR 0x00

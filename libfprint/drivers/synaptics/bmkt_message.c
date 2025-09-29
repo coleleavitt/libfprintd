@@ -225,6 +225,18 @@ parse_get_enrolled_users_report (bmkt_msg_resp_t *msg_resp, bmkt_response_t *res
 }
 
 static int
+parse_led_response (bmkt_msg_resp_t *msg_resp, bmkt_response_t *resp)
+{
+  if (msg_resp->payload_len != 1)
+    return BMKT_UNRECOGNIZED_MESSAGE;
+
+  bmkt_led_resp_t *led_resp = &resp->response.led_resp;
+  led_resp->status = msg_resp->payload[0];
+
+  return BMKT_SUCCESS;
+}
+
+static int
 parse_get_version_report (bmkt_msg_resp_t *msg_resp, bmkt_response_t *resp)
 {
   bmkt_get_version_resp_t *get_version_resp = &resp->response.get_version_resp;
@@ -312,6 +324,7 @@ bmkt_parse_message_payload (bmkt_msg_resp_t *msg_resp, bmkt_response_t *resp)
     case BMKT_RSP_QUERY_PAIRING_FAIL:
     case BMKT_RSP_SENSOR_STATUS_FAIL:
     case BMKT_RSP_RETRIEVE_FINAL_RESULT_FAIL:
+    case BMKT_RSP_LED_CONTROL_FAIL:
       ret = parse_error_response (msg_resp, resp);
       resp->complete = 1;
       break;
@@ -394,6 +407,11 @@ bmkt_parse_message_payload (bmkt_msg_resp_t *msg_resp, bmkt_response_t *resp)
       break;
 
     case BMKT_RSP_POWER_DOWN_READY:
+      resp->complete = 1;
+      break;
+
+    case BMKT_RSP_LED_CONTROL_OK:
+      ret = parse_led_response (msg_resp, resp);
       resp->complete = 1;
       break;
     }

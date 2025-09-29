@@ -47,6 +47,14 @@ G_DECLARE_FINAL_TYPE (FpiDeviceSynaptics, fpi_device_synaptics, FPI, DEVICE_SYNA
 /* Number of enroll stages */
 #define ENROLL_SAMPLES 8
 
+/* LED Control types */
+typedef enum {
+  SYNAPTICS_LED_OFF = 0,
+  SYNAPTICS_LED_GREEN_ON,
+  SYNAPTICS_LED_RED_BLINK,
+  SYNAPTICS_LED_GREEN_BLINK,
+} SynapticsLedState;
+
 
 #define SYNAPTICS_DRIVER_FULLNAME "Synaptics Sensors"
 #include "bmkt.h"
