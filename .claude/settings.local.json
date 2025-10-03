@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__ida-pro-mcp__check_connection",
+      "mcp__ida-pro-mcp__get_metadata",
+      "mcp__ida-pro-mcp__list_strings_filter",
+      "mcp__ida-pro-mcp__list_functions",
+      "mcp__ida-pro-mcp__get_function_by_name",
+      "mcp__ida-pro-mcp__decompile_function",
+      "mcp__ida-pro-mcp__get_function_by_address",
+      "mcp__ida-pro-mcp__find_binary_pattern",
+      "mcp__ida-pro-mcp__search_binary",
+      "mcp__ida-pro-mcp__get_xrefs_to_field",
+      "mcp__ida-pro-mcp__find_binary_pattern_all",
+      "mcp__ida-pro-mcp__get_callers",
+      "mcp__ida-pro-mcp__get_callees",
+      "mcp__ida-pro-mcp__list_globals_filter",
+      "mcp__ida-pro-mcp__get_global_variable_value_by_name",
+      "mcp__ida-pro-mcp__read_memory_bytes",
+      "mcp__ida-pro-mcp__get_call_graph_from_function",
+      "mcp__ida-pro-mcp__get_xrefs_to",
+      "mcp__ida-pro-mcp__disassemble_function"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
