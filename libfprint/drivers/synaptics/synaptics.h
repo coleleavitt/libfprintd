@@ -111,6 +111,17 @@ typedef void (*SynCmdMsgCallback) (FpiDeviceSynaptics *self,
                                    bmkt_response_t    *resp,
                                    GError             *error);
 
+/* TLS Session Context for Encrypted Commands */
+typedef struct {
+  gboolean              paired;                  /* Is sensor TLS-paired? */
+  guint8                client_write_key[32];    /* AES-256 encryption key */
+  guint8                client_write_iv[16];     /* IV for encryption */
+  guint8                server_write_key[32];    /* AES-256 decryption key */
+  guint8                server_write_iv[16];     /* IV for decryption */
+  guint64               sequence_number;         /* For IV generation */
+  GMutex                lock;                    /* Thread safety */
+} tls_session_context_t;
+
 struct _FpiDeviceSynaptics
 {
   FpDevice              parent;
@@ -136,4 +147,7 @@ struct _FpiDeviceSynaptics
   struct syna_enroll_resp_data enroll_resp_data;
   syna_state_t                 state;
   GError                      *delay_error;
+
+  /* TLS secure channel for encrypted vendor commands */
+  tls_session_context_t tls_ctx;
 };

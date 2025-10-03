@@ -61,8 +61,23 @@
 #define BMKT_CMD_VERIFY_FINGERS_IN_ORDER 0xF2
 #define BMKT_CMD_GET_FINAL_RESULT 0xE4
 
-// LED Control Commands (based on Validity90 research)
+// LED Control Commands (Windows DLL analysis - SAP command 0x109)
 #define BMKT_CMD_LED_CONTROL 0x39
+
+// Additional commands discovered from Windows WBF DLL reverse engineering
+#define BMKT_CMD_CALIBRATE_SENSOR 0xA5          // Sensor calibration
+#define BMKT_CMD_CHECK_DUPLICATE 0x54           // Check for duplicate during enrollment
+#define BMKT_CMD_DISCARD_SMI_DATA 0xA7          // Discard Security Match Image data
+
+// Encrypted Vendor Commands (require TLS secure channel)
+#define BMKT_ENC_CMD_GPIO_WRITE 0xAB            // GPIO control (encrypted)
+#define BMKT_ENC_CMD_VENDOR_GENERIC 0xE5        // Generic vendor command (encrypted)
+
+// SubCommands for BMKT_ENC_CMD_VENDOR_GENERIC (0xE5)
+#define BMKT_SUBCMD_AUTONOMOUS_MODE 0           // Autonomous mode suppress
+#define BMKT_SUBCMD_GPIO_CONTROL 3              // GPIO write operation
+#define BMKT_SUBCMD_POWER_MANAGEMENT 25         // Active power configuration
+#define BMKT_SUBCMD_NAVIGATION_MODE 31          // Navigation mode config
 
 #define BMKT_EVT_FINGER_REPORT 0x91
 

@@ -106,6 +106,28 @@
 #define BMKT_RSP_LED_CONTROL_FAIL 0x3B
 /*! @} */
 
+/*! \addtogroup calibration
+ *  Response IDs returned by calibration operations
+ *  @{
+ */
+/** Sensor calibration completed successfully */
+#define BMKT_RSP_CALIBRATE_OK 0xA6
+/** Sensor calibration failed */
+#define BMKT_RSP_CALIBRATE_FAIL 0xA7
+/*! @} */
+
+/*! \addtogroup duplicate_check
+ *  Response IDs returned by duplicate check operations
+ *  @{
+ */
+/** Duplicate check completed successfully */
+#define BMKT_RSP_CHECK_DUPLICATE_OK 0x55
+/** Duplicate check failed */
+#define BMKT_RSP_CHECK_DUPLICATE_FAIL 0x56
+/** Duplicate fingerprint detected */
+#define BMKT_RSP_DUPLICATE_FOUND 0x57
+/*! @} */
+
 /*! \addtogroup enrollment
  *  Response IDs returned by enrollment operation
  *  @{
@@ -471,6 +493,29 @@ typedef struct bmkt_led_resp
 } bmkt_led_resp_t;
 
 /**
+ * bmkt_calibrate_resp:
+ * Response payload data structure returned by sensor calibration operation.
+ * Windows expects 16-byte response with calibration result
+ */
+typedef struct bmkt_calibrate_resp
+{
+  uint8_t result;                            /**< Calibration result code */
+  uint8_t reserved[15];                      /**< Reserved bytes */
+} bmkt_calibrate_resp_t;
+
+/**
+ * bmkt_check_duplicate_resp:
+ * Response payload data structure returned by duplicate check operation.
+ * Windows expects 80-byte response with duplicate flag at offset 77
+ */
+typedef struct bmkt_check_duplicate_resp
+{
+  uint8_t data[77];                          /**< Response data */
+  uint8_t is_duplicate;                      /**< 1 if duplicate found, 0 otherwise */
+  uint8_t reserved[2];                       /**< Reserved bytes */
+} bmkt_check_duplicate_resp_t;
+
+/**
  * bmkt_response_data_t:
  * Union combining all response payload data types.
  */
@@ -490,6 +535,8 @@ typedef union
   bmkt_del_all_users_resp_t    del_all_user_resp;
   bmkt_enrolled_fingers_resp_t enrolled_fingers_resp;
   bmkt_led_resp_t              led_resp;
+  bmkt_calibrate_resp_t        calibrate_resp;
+  bmkt_check_duplicate_resp_t  check_duplicate_resp;
 } bmkt_response_data_t;
 
 /**
